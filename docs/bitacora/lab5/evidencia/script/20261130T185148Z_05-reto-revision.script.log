@@ -1,0 +1,9 @@
+revision original	       filas=	 981  lecturas l??gicas=   1487  f??sicas=    0     11.2 ms
+			       plan: TABLE ACCESS FULL CLIENTE
+revision reescrita	       filas=	 981  lecturas l??gicas=    722  f??sicas=    0      1.8 ms
+			       plan: TABLE ACCESS BY INDEX ROWID BATCHED CLIENTE > BITMAP CONVERSION TO ROWIDS > BITMAP OR > BITMAP CONVERSION FROM ROWIDS > INDEX RANGE SCAN IX_CLI_APELLIDOS > BITMAP CONVERSION FROM ROWI
+DS > SORT ORDER BY > INDEX RANGE SCAN IX_CLI_TELEFONO
+
+INDICES_TIENDASUR
+-----------------
+		7
