@@ -1,2 +1,6 @@
 config/.env
 backups/
+backups/
+
+# Respuestas del Lab 4: se entregan aparte, no van al repo
+docs/bitacora/lab4-respuestas.md
