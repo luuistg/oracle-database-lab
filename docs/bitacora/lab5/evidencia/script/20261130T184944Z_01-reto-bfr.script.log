@@ -1,0 +1,12 @@
+
+Session altered.
+
+== Reto B: filas por bloque en PEDIDO (DBMS_ROWID) frente a NUM_ROWS / BLOCKS ==
+
+ MIN_FILAS	MEDIA  MAX_FILAS BLOQUES_CON_FILAS
+---------- ---------- ---------- -----------------
+	 2	191.6	     200	      5220
+
+  NUM_ROWS     BLOCKS BFR_ESTADISTICAS
+---------- ---------- ----------------
+   1000000	 5320		   188
