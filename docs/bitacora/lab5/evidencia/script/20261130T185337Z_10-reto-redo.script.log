@@ -1,0 +1,22 @@
+== Con 3 grupos hacen falta 3 cambios para escribir todos los miembros nuevos ==
+
+    GROUP# MEMBER					STATUS
+---------- -------------------------------------------- -------
+	 1 /opt/oracle/oradata/FREE/redo01.log
+	 1 /opt/oracle/oradata/FREE/redo01b.log
+	 2 /opt/oracle/oradata/FREE/redo02.log
+	 2 /opt/oracle/oradata/FREE/redo02b.log
+	 3 /opt/oracle/oradata/FREE/redo03.log
+	 3 /opt/oracle/oradata/FREE/redo03b.log
+== Reto K: cambios de log por hora (hoy) ==
+
+HORA		 CAMBIOS
+------------- ----------
+2026-11-30 17	       1
+2026-11-30 18	      10
+== Redo generado (archivado) por hora hoy, en MB ==
+
+HORA	      ARCHIVADOS	 MB
+------------- ---------- ----------
+2026-11-30 17	       1	196
+2026-11-30 18	       9       1442
