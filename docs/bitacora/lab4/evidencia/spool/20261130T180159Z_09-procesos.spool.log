@@ -1,0 +1,63 @@
+Formato SQL borrado
+
+== 1. Cuántos procesos tiene la instancia y de qué tipo ==
+
+TIPO        PROCESOS_ORACLE PROCESOS_LINUX
+----------- --------------- --------------
+background               88             55
+servidor                  9              9
+(si procesos_oracle > procesos_linux: algunos procesos Oracle son HILOS dentro de un mismo proceso Linux, p. ej. SCMN)
+
+== 2. Los procesos obligatorios y los que verás en el examen (v$bgprocess + v$process) ==
+
+PNAME  SPID     DESCRIPTION                                     
+------ -------- ------------------------------------------------
+PMON   51860    process cleanup                                 
+LREG   51932    Listener Registration                           
+SMON   51916    System Monitor Process                          
+DBW0   51910    db writer process 0                             
+LGWR   51912    Redo etc.                                       
+CKPT   51914    checkpoint                                      
+MMON   51938    Manageability Monitor Process                   
+MMNL   51943    Manageability Monitor Process 2                 
+RECO   51930    distributed recovery                            
+ARC0   52013    Archival Process 0                              
+CJQ0   52207    Job Queue Coordinator                           
+CLMN   51864    process cleanup                                 
+DIAG   51890    diagnosibility process                          
+DIA0   51906    diagnosibility process 0                        
+MMAN   51882    Memory Manager                                  
+PMAN   51904    process manager                                 
+PSP0   51868    process spawner 0                               
+VKTM   51872    Virtual Keeper of TiMe process                  
+
+== 3. ¿Hay archivador (ARCn)? En NOARCHIVELOG no debería aparecer ==
+
+PROCESOS_ARCN
+-------------
+            4
+
+== 4. Mi sesión y el proceso servidor que la atiende (arquitectura de servidor dedicado) ==
+
+       SID    SERIAL# USERNAME     MACHINE        PROGRAM                            SPID    
+---------- ---------- ------------ -------------- ---------------------------------- --------
+        55      20908 C##OPS_RO    MacBook-Air-de SQLcl                              52687   
+                                   -Luis.local                                               
+
+
+== 5. Todas las sesiones de usuario ahora mismo ==
+
+       SID USERNAME     STATUS   MACHINE        PROGRAM                            SPID    
+---------- ------------ -------- -------------- ---------------------------------- --------
+        53 ORDS_PUBLIC_ INACTIVE MacBook-Air-de Oracle REST Data Services          52260   
+           USER                  -Luis.local                                               
+
+        55 C##OPS_RO    ACTIVE   MacBook-Air-de SQLcl                              52687   
+                                 -Luis.local                                               
+
+        61              ACTIVE   77438c44dd37   oracle@77438c44dd37 (J001)         52282   
+       177              ACTIVE   77438c44dd37   oracle@77438c44dd37 (J002)         52606   
+       212 ORDS_PUBLIC_ INACTIVE MacBook-Air-de Oracle REST Data Services          52262   
+           USER                  -Luis.local                                               
+
+       219              ACTIVE   77438c44dd37   oracle@77438c44dd37 (J000)         52280   
