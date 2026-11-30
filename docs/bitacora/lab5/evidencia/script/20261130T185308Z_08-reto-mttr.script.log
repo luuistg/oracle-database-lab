@@ -1,0 +1,10 @@
+== Antes: checkpoint completo ==
+
+ESTIMATED_MTTR ACTUAL_REDO_BLKS
+-------------- ----------------
+	     8		    602
+== Paso 1 de 13-lgwr-dbwn.sql: UPDATE de las 20 000 filas y COMMIT, SIN checkpoint ==
+
+ESTIMATED_MTTR ACTUAL_REDO_BLKS
+-------------- ----------------
+	     8		   4265
