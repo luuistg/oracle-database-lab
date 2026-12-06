@@ -1,0 +1,41 @@
+== EVIDENCIA alumno=E063 hora=2026-12-06T17:28:11Z origen=t6/salud
+== EVIDENCIA contenedor=77438c44dd37 dbid=1510161217 arranque=2026-12-06T17:18:21 scn=8083918
+== 1 · Carga frente a capacidad: AAS por minuto (V$CON_SYSMETRIC_HISTORY) y CPU_COUNT ==
+
+MINUT        AAS
+----- ----------
+17:23       1.82
+17:24       4.01
+17:25          0
+17:26          0
+17:27          0
+
+SEMAFORO
+----------------------------------------------------------------------------------------------------
+ROJO     AAS máximo 4 > CPU_COUNT 2: hay cola (trabajo esperando CPU o recursos)
+== 2 · En qué se va el tiempo (ASH, muestras de 1 s de sesiones activas de esta PDB) ==
+
+WAIT_CLASS     EVENTO                                     MUESTRAS    PCT
+-------------- ---------------------------------------- ---------- ------
+Scheduler      resmgr:cpu quantum                              237   72.7
+CPU            ON CPU                                           87   26.7
+Commit         log file sync                                     1    0.3
+User I/O       direct path write                                 1    0.3
+== 3 · Quién lo consume: SQL_ID y módulo con más muestras ==
+
+SQL_ID        MODULE           ACTION           MUESTRAS    PCT TEXTO
+------------- ---------------- -------------- ---------- ------ --------------------------------------------
+1sn1a6j3ygm4g tienda_web       C01_N8                315   97.5
+9f5qcupfvj260 dbms_stats: gath "T6"."PK_T6_CL          1    0.3 insert /* QOSH:SAVE_STAS */ into sys.wri$_op
+              er index stats   IENTE"
+
+c1swnp4n3x974 sqlplus@77438c44                         1    0.3
+              dd37 (TNS V1-V3)
+
+3f3pt3zvwxv2j sqlplus@77438c44                         1    0.3
+              dd37 (TNS V1-V3)
+
+7qb74y7hp6cwd MMON_SLAVE       AutoTask Dispa          1    0.3  select st.dbid, st.atskid, nvl(ctl.instance
+                               tcher
+
+-- Siguiente paso: con el SQL_ID de arriba, «t6 plan SQL_ID» (playbook PB-2). Con esperas de una sola clase, PB-1 rama 2.
