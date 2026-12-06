@@ -1,0 +1,19 @@
+== 1. Procesos de background clave (compara el PID con SPID de 09-procesos.sql) ==
+51860    71         db_pmon_FREE 
+51910    97         db_dbw0_FREE 
+51912    100        db_lgwr_FREE 
+51914    87         db_ckpt_FREE 
+51916    99         db_smon_FREE 
+51930    91         db_reco_FREE 
+51932    102        db_lreg_FREE 
+51938    232        db_mmon_FREE 
+51943    78         db_mmnl_FREE 
+== 2. Recuento por tipo ==
+   background (db_*_FREE / ora_*_FREE): 61
+   servidor dedicado (oracleFREE):      2
+   listener (tnslsnr):                  1
+== 3. Procesos servidor: LOCAL=NO llega por red (listener), LOCAL=YES es bequeath (docker exec ... / as sysdba) ==
+52260    145        oracleFREE (LOCAL=NO) 
+52262    121        oracleFREE (LOCAL=NO) 
+== 4. El proceso con SPID 51912 ==
+51912    100        db_lgwr_FREE 
