@@ -1,0 +1,7 @@
+== EVIDENCIA alumno=E063 hora=2026-12-06T18:23:41Z origen=t6/INC-610_verificar
+== EVIDENCIA contenedor=77438c44dd37 dbid=1510161217 arranque=2026-12-06T17:18:21 scn=8107806
+== INC-610 · verificar · alumno E063 · semilla 63
+OK    Incidente INC-610 roto para E063 (semilla 63) el 2026-12-06 18:13 · optimizer_index_cost_adj = 5100 en FREEPDB1
+OK    optimizer_index_cost_adj de FREEPDB1 = 100 (por defecto, 100)
+OK    No queda el valor guardado en el SPFILE de la PDB (se quitó con RESET)
+OK    La V2 de la búsqueda vuelve a usar IX_T6_PED_CP

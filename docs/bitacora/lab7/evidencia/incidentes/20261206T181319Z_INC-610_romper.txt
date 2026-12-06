@@ -1,0 +1,7 @@
+== EVIDENCIA alumno=E063 hora=2026-12-06T18:13:19Z origen=t6/INC-610_romper
+== EVIDENCIA contenedor=77438c44dd37 dbid=1510161217 arranque=2026-12-06T17:18:21 scn=8105386
+== INC-610 · romper · alumno E063 · semilla 63
+
+Session altered.
+
+Roto: varias pantallas de la web van lentas a la vez desde esta mañana.

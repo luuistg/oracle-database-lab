@@ -1,0 +1,17 @@
+== EVIDENCIA alumno=E063 hora=2026-12-06T17:52:42Z origen=t6/C12_entender
+== EVIDENCIA contenedor=77438c44dd37 dbid=1510161217 arranque=2026-12-06T17:18:21 scn=8089344
+
+SYS@FREE> ALTER SESSION SET CONTAINER = FREEPDB1;
+
+Session altered.
+
+SYS@FREE> SET ECHO OFF
+
+FUENTE                                FILAS LAST_ANALYZED
+-------------------------------- ---------- -------------------
+CARRITO según las estadísticas          100 2026-12-06 17:52:34
+CARRITO de verdad                    200100
+
+2 rows selected.
+
+-- Lectura: el optimizador decide con lo que CREE que hay. 100 filas frente a 200 100: un error de 2 000 veces.

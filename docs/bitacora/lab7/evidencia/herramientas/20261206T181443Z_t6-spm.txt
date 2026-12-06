@@ -1,0 +1,14 @@
+== EVIDENCIA alumno=E063 hora=2026-12-06T18:14:43Z origen=t6/spm
+== EVIDENCIA contenedor=77438c44dd37 dbid=1510161217 arranque=2026-12-06T17:18:21 scn=8105459
+DECLARE n PLS_INTEGER; e VARCHAR2(128);
+*
+ERROR at line 1:
+ORA-38131: specified SQL handle HANDLE does not exist
+ORA-06512: at "SYS.DBMS_SPM", line 1725
+ORA-06512: at "SYS.DBMS_SYS_ERROR", line 86
+ORA-06512: at "SYS.DBMS_SPM", line 326
+ORA-06512: at "SYS.DBMS_SPM", line 1708
+ORA-06512: at line 11
+Help: https://docs.oracle.com/error-help/db/ora-38131/
+
+== Líneas base ==
