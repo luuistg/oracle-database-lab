@@ -6,3 +6,9 @@ backups/
 docs/bitacora/lab4-respuestas.md
 # Respuestas del Lab 5: se entregan aparte (Word), no van al repo
 docs/bitacora/lab5-respuestas.md
+.claude/
+CLAUDE.md
+AGENTS.md
+.cursor/
+# Respuestas del Lab 6: se entregan aparte (Word), no van al repo
+docs/bitacora/lab6-respuestas.md
