@@ -1,0 +1,10 @@
+== EVIDENCIA alumno=E063 hora=2026-12-06T13:15:50Z origen=08-guardia-incidente3
+== EVIDENCIA contenedor=77438c44dd37 dbid=1510161217 arranque=2026-12-06T13:12:00 scn=8005826
+
++----------------------------------------------------------------------------+
+| TICKET INC-603 · prioridad ALTA · 13:15 UTC                                |
+| Equipo de matrículas: «Tras el despliegue de las 21:00, la aplicación no   |
+| entra: ORA-28000. No hemos cambiado la contraseña».                        |
+| Nota del turno de tarde: hoy se ejecutó el script trimestral de bajas.     |
++----------------------------------------------------------------------------+
+
