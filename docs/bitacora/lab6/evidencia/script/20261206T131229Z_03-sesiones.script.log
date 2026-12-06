@@ -1,0 +1,111 @@
+== EVIDENCIA alumno=E063 hora=2026-12-06T13:12:29Z origen=03-sesiones
+== EVIDENCIA contenedor=77438c44dd37 dbid=1510161217 arranque=2026-12-06T13:12:00 scn=8001548
+== 1. ¿Qué servicios anuncia el listener? (deben aparecer freepdb1 y academia_app, READY) ==
+Service "academia_app" has 1 instance(s).
+  Instance "FREE", status READY, has 1 handler(s) for this service...
+Service "freepdb1" has 1 instance(s).
+  Instance "FREE", status READY, has 1 handler(s) for this service...
+== 2. La aplicación entra por el servicio academia_app y deja la fila 101 modificada SIN confirmar ==
+== 3. Lo que ve el DBA desde la raíz: quién es, por dónde entró, qué hace y cuánto tendría que deshacer ==
+
+  SID SERIAL# USERNAME	   SERVICE_NAME MODULE	   ACTION	  CLIENTE	  EVENT 	    CON SPID
+----- ------- ------------ ------------ ---------- -------------- --------------- ----------------- --- -------
+  216	39517 APP_ACADEMIA academia_app matriculas cierre-periodo ana.garcia@ucam PL/SQL lock timer   3 1632
+
+  SID  USED_UBLK  USED_UREC START_TIME
+----- ---------- ---------- --------------------
+  216	       1	  1 12/06/26 13:12:29
+   El SPID 1632 es un proceso de Linux dentro del contenedor:
+PID 1632  oracleFREE (LOCAL=NO) 
+State:	S (sleeping)
+VmRSS:	  134260 kB
+== 4. CANCEL SQL '216,39517': cancela la llamada en curso (el SLEEP), pero la transacción SIGUE abierta ==
+
+System altered.
+
+
+TRANSACCIONES_ABIERTAS_DE_LA_APP
+--------------------------------
+			       1
+== 5. KILL SESSION '216,39517' IMMEDIATE: la sesión termina y su UPDATE se DESHACE ==
+ALTER SYSTEM KILL SESSION '216,39517' IMMEDIATE
+*
+ERROR at line 1:
+ORA-00031: session marked for kill
+Help: https://docs.oracle.com/error-help/db/ora-00031/
+
+
+
+SESIONES_APP_VIVAS
+------------------
+		 0
+
+ESTUDIANTE_ID ESTADO
+------------- --------------------
+	  101 ACTIVO
+-- Lo que vio la aplicación, de principio a fin --
+
+CONTENEDOR SERVICIO	 USUARIO       AUTENTICACION SID
+---------- ------------- ------------- ------------- -----
+FREEPDB1   academia_app  APP_ACADEMIA  PASSWORD      216
+
+1 row selected.
+
+
+PL/SQL procedure successfully completed.
+
+
+PL/SQL procedure successfully completed.
+
+
+1 row updated.
+
+BEGIN DBMS_SESSION.SLEEP(40); END;
+
+*
+ERROR at line 1:
+ORA-01013: User requested cancel of current operation.
+ORA-06512: at "SYS.DBMS_SESSION", line 438
+ORA-06512: at line 1
+Help: https://docs.oracle.com/error-help/db/ora-01013/
+
+
+
+MENSAJE
+---------
+sigo viva
+
+1 row selected.
+
+BEGIN DBMS_SESSION.SLEEP(40); END;
+
+*
+ERROR at line 1:
+ORA-00028: session has been terminated
+ORA-06512: at "SYS.DBMS_SESSION", line 438
+ORA-06512: at line 1
+Help: https://docs.oracle.com/error-help/db/ora-00028/
+
+
+ERROR:
+ORA-03114: not connected to ORACLE
+Help: https://docs.oracle.com/error-help/db/ora-03114/
+
+
+-- Lo que quedó en el alert log: quién mató a quién --
+KILL SESSION for sid=(216, 39517):
+  Reason = alter system kill session
+  Mode = KILL HARD SAFE -/-/-/-
+  Requestor = USER (orapid = 102, ospid = 1691, sid = 63,61663, inst = 1)
+    OS User = oracle
+    Database User = SYS (uid=0)
+    Module Name = sqlplus@77438c44dd37 (TNS V1-V3)
+== 6. Escalera de privilegios: SYSOPER opera, pero no ve los datos ==
+USER is "PUBLIC"
+SELECT COUNT(*) FROM dba_users
+                     *
+ERROR at line 1:
+ORA-00942: table or view "SYS"."DBA_USERS" does not exist
+Help: https://docs.oracle.com/error-help/db/ora-00942/
+
+
